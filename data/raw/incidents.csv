@@ -1,0 +1,21 @@
+incident_id,region,severity,type,started_at,resolved_at,description
+INC-001,EU-West,P1,payment_gateway,2025-05-28 08:00:00,2025-05-28 11:30:00,Payment gateway returning 502 errors — EU-West orders failing at checkout
+INC-002,EU-West,P2,database_latency,2025-05-28 08:05:00,2025-05-28 09:45:00,DB read latency spike to 800ms — elevated p99 on order queries
+INC-003,EU-West,P3,ui_rendering,2025-05-24 10:00:00,2025-05-24 11:00:00,CSS rendering glitch on order confirmation page — cosmetic only
+INC-004,APAC,P2,api_timeout,2025-05-25 03:00:00,2025-05-25 05:30:00,API timeouts on /orders endpoint APAC region — 12% error rate
+INC-005,Americas,P3,cache_miss,2025-05-25 15:00:00,2025-05-25 16:00:00,Redis cache miss spike — higher DB load but no user impact
+INC-006,EU-West,P1,payment_gateway,2025-05-20 07:45:00,2025-05-20 09:15:00,Stripe webhook delivery failures EU-West — order status not updated
+INC-007,APAC,P2,fulfilment_delay,2025-05-22 02:00:00,2025-05-22 06:00:00,Fulfilment service backlog — 4-hour delay on APAC orders
+INC-008,Americas,P2,inventory_sync,2025-05-23 14:00:00,2025-05-23 17:00:00,Inventory sync lag — oversell risk on 3 SKUs
+INC-009,EU-West,P3,logging_gap,2025-05-21 09:00:00,2025-05-21 10:30:00,Structured log pipeline dropping ~2% of events
+INC-010,EU-West,P0,full_outage,2025-05-15 06:00:00,2025-05-15 07:45:00,Complete EU-West service outage — DNS misconfiguration post-deploy
+INC-011,APAC,P3,search_latency,2025-05-18 04:00:00,2025-05-18 05:00:00,Elasticsearch query latency 2x baseline — search UX degraded
+INC-012,Americas,P1,checkout_error,2025-05-17 16:00:00,2025-05-17 18:30:00,Checkout flow 500 errors on promo code validation — ~8% of orders
+INC-013,EU-West,P2,notification_delay,2025-05-16 10:00:00,2025-05-16 13:00:00,Email notification queue backed up — 3-hour delay on confirmations
+INC-014,APAC,P2,rate_limiting,2025-05-26 03:00:00,2025-05-26 05:00:00,Third-party logistics API rate limit hit — fulfilment polling throttled
+INC-015,EU-West,P3,minor_ui,2025-05-27 09:00:00,2025-05-27 09:30:00,Mobile checkout button misaligned on iOS 17 — cosmetic
+INC-016,Americas,P2,db_replica_lag,2025-05-29 14:00:00,2025-05-29 16:30:00,Read replica lag 45s — reporting queries stale
+INC-017,EU-West,P1,payment_spike,2025-05-29 08:30:00,2025-05-29 10:00:00,Payment processor intermittent failures — 6% EU-West checkout errors
+INC-018,APAC,P3,scheduled_job,2025-05-30 02:00:00,2025-05-30 02:45:00,Nightly reconciliation job ran 30min late — no data loss
+INC-019,EU-West,P2,cdn_degraded,2025-05-30 11:00:00,2025-05-30 13:30:00,CDN cache purge triggered slow origin hits — 3x asset load times
+INC-020,Americas,P3,minor_api,2025-05-31 10:00:00,,/me/adaptations endpoint returning 500 for 1 user — investigation ongoing
