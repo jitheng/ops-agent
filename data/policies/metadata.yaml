@@ -1,0 +1,40 @@
+documents:
+  - doc_id: escalation_policy
+    title: "Escalation Policy"
+    owner: "Engineering Operations"
+    region: "global"
+    sensitivity: "internal"
+    version: "2.1"
+    effective_date: "2024-01-15"
+
+  - doc_id: refund_sla
+    title: "Refund Service Level Agreement"
+    owner: "Customer Operations"
+    region: "global"
+    sensitivity: "internal"
+    version: "3.0"
+    effective_date: "2024-03-01"
+
+  - doc_id: on_call_rota
+    title: "On-Call Rotation Schedule"
+    owner: "Engineering Operations"
+    region: "global"
+    sensitivity: "internal"
+    version: "2025-W22"
+    effective_date: "2025-05-26"
+
+  - doc_id: incident_severity
+    title: "Incident Severity Definitions"
+    owner: "Site Reliability Engineering"
+    region: "global"
+    sensitivity: "internal"
+    version: "1.4"
+    effective_date: "2023-09-01"
+
+  - doc_id: data_retention
+    title: "Data Retention Policy"
+    owner: "Legal & Compliance"
+    region: "global"
+    sensitivity: "restricted"
+    version: "4.2"
+    effective_date: "2024-06-01"

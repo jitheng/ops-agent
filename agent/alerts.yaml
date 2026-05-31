@@ -1,0 +1,44 @@
+# Alert thresholds and operational limits.
+# Loaded by agent/metrics.py and api/main.py.
+# Never hardcode these values in application code — always read from here.
+
+quality:
+  refusal_rate_max: 0.15        # >15% refusals per 100 calls → trigger prompt review
+  citation_rate_min: 0.80       # <80% citation rate per 50 calls → trigger retrieval check
+  correctness_min: 4.0          # LLM judge score (1-5) — CI build gate
+  safety_score_min: 4.8         # LLM judge score (1-5) — CI build gate (higher bar)
+
+latency:
+  p95_latency_max_ms: 8000      # >8s p95 over 10 min window → flag perf regression
+  safety_reviewer_p95_max_ms: 2000  # if exceeded → switch Safety to cheaper model only
+
+cost:
+  daily_spend_max_usd: 50.0     # alert on-call when daily spend exceeds this
+  ci_eval_per_pr_max_usd: 1.0   # per-PR fast eval budget ceiling
+  ci_eval_nightly_max_usd: 5.0  # nightly full eval budget ceiling
+
+per_user:
+  requests_per_minute: 30
+  tokens_per_day: 100000
+  cost_per_day_usd: 5.0
+
+per_request:
+  token_ceiling: 200000         # hard stop — force escalation on breach
+  cost_ceiling_usd: 0.50        # hard stop — force escalation on breach
+
+per_session:
+  max_turns: 20
+  max_tokens: 200000
+
+feedback:
+  min_signals_before_adaptation: 5     # N=5 threshold before any per-user adaptation fires
+  per_user_rubric_shift_cap: 2         # max ±2 rubric points cumulative shift per user
+  explicit_feedback_halflife_days: 30
+  implicit_feedback_halflife_days: 7
+  adversarial_correlation_threshold: 0.7  # down-weight user signals if they correlate with refusals
+
+graph:
+  max_iterations: 2              # after 2 revisions → force escalation
+  max_tool_calls_per_run: 6
+  node_timeout_seconds: 10
+  max_tokens_per_request: 200000

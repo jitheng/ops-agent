@@ -1,0 +1,35 @@
+# Per-agent model assignments.
+# Node files load models via: load_model_for_role("coordinator")
+# Never hardcode model names in node files — always read from here.
+# Override individual models via env vars (see .env.example).
+
+coordinator:
+  model: "${MODEL_COORDINATOR:-gpt-4o}"
+  temperature: 0.2
+  rationale: "Highest reasoning demand — task decomposition and synthesis require frontier model"
+
+retrieval:
+  model: "${MODEL_RETRIEVAL:-gpt-4o-mini}"
+  temperature: 0.0
+  rationale: "Query rewriting only — deterministic output preferred, small model sufficient"
+
+data_analyst:
+  model: "${MODEL_DATA_ANALYST:-gpt-4o-mini}"
+  temperature: 0.0
+  response_format: json_object
+  rationale: "Structured JSON output — strict mode, cheaper model sufficient for filter generation"
+
+safety_reviewer:
+  model: "${MODEL_SAFETY:-gpt-4o-mini}"
+  temperature: 0.0
+  frontier_resample_rate: 0.05
+  frontier_model: "${MODEL_COORDINATOR:-gpt-4o}"
+  disagreement_threshold: 0.02
+  rolling_window: 200
+  rationale: "Small model for latency; 5% of calls re-run on frontier to detect quality drift"
+  drift_action: "if disagreement > threshold over rolling_window → fall back to frontier + alert"
+
+judge:
+  model: "${MODEL_JUDGE:-gpt-4o}"
+  temperature: 0.0
+  rationale: "Must differ from all agents — same-model judging inflates scores (eval bug)"

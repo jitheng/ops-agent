@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+logs/*.jsonl
+!logs/.gitkeep
+evidence/screenshots/*.png
+evidence/screenshots/*.jpg
+!evidence/screenshots/.gitkeep

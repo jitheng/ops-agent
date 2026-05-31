@@ -1,0 +1,47 @@
+# Chunking, embedding, and retrieval parameters.
+# Loaded by agent/ingest/chunker.py and agent/retrieval.py.
+# Never hardcode these values in application code — always read from here.
+
+chunking:
+  primary_splitter: markdown_header
+  header_levels: ["#", "##", "###"]      # section boundaries for header-aware split
+  secondary_splitter: recursive_character
+  chunk_size: 800                         # max tokens per chunk (secondary pass)
+  chunk_overlap: 100
+  secondary_trigger_tokens: 800          # only apply secondary if section > this many tokens
+  # Strategy: Pass 1 splits on headers (attaches section_path).
+  # Pass 2 only fires if a section is larger than secondary_trigger_tokens.
+  # Small sections stay whole — preserves clause integrity for policy docs.
+
+embedding:
+  model: text-embedding-3-small
+  dimensions: 1536
+
+retrieval:
+  k: 6                                   # initial retrieval count before reranking
+  cosine_threshold: 0.75                 # drop chunks below this score
+  mmr_fetch_k: 20                        # fetch_k for MMR diversity
+  mmr_lambda: 0.5                        # MMR lambda (0=max diversity, 1=max relevance)
+  max_chunks_to_coordinator: 3           # top-N after reranking forwarded to Coordinator
+
+reranker:
+  model: BAAI/bge-reranker-base
+  device: cpu
+  enabled: true
+  # Local CPU cross-encoder. fetch_k=20 from vector search → rerank → top-3 to LLM.
+  # Better recall AND fewer expensive LLM input tokens than unranked top-6.
+
+hybrid_search:
+  enabled: true
+  bm25_weight: 0.3
+  vector_weight: 0.7
+  # BM25 via tsvector in Postgres, merged with vector top-k, then reranked.
+
+cache:
+  embedding_ttl_hours: 1                 # per source_hash (reuse if doc unchanged)
+  query_embedding_ttl_hours: 1           # per unique query string
+
+versioning:
+  filter_superseded: true               # always add WHERE superseded_at IS NULL
+  # Old chunks are marked superseded on re-ingest, never deleted.
+  # Retrieval always filters them out — stale policy is never served.
