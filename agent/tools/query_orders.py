@@ -7,7 +7,10 @@ Mutation guard rejects INSERT/UPDATE/DELETE/DROP before execution.
 
 from __future__ import annotations
 
+import os
+
 from langchain_core.tools import tool
+from sqlalchemy import create_engine, text
 
 from agent.state import OrderFilter, QueryResult
 from agent.storage.writer import write_audit
@@ -75,9 +78,6 @@ def query_orders(
 
 def _run_query(order_filter: OrderFilter, user_id_hash: str, trace_id: str) -> dict:
     """Execute the parameterised SQL query against Neon."""
-    import os
-    from sqlalchemy import create_engine, text
-
     db_url = os.environ["NEON_DATABASE_URL"]
     engine = create_engine(db_url)
 

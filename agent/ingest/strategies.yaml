@@ -14,12 +14,12 @@ chunking:
   # Small sections stay whole — preserves clause integrity for policy docs.
 
 embedding:
-  model: text-embedding-3-small
-  dimensions: 1536
+  model: BAAI/bge-small-en-v1.5
+  dimensions: 384
 
 retrieval:
   k: 6                                   # initial retrieval count before reranking
-  cosine_threshold: 0.75                 # drop chunks below this score
+  cosine_threshold: 0.70                 # drop chunks below this score
   mmr_fetch_k: 20                        # fetch_k for MMR diversity
   mmr_lambda: 0.5                        # MMR lambda (0=max diversity, 1=max relevance)
   max_chunks_to_coordinator: 3           # top-N after reranking forwarded to Coordinator

@@ -33,10 +33,14 @@ def coordinator_node(state: GraphState) -> dict[str, Any]:
     query = state["query"]
 
     # Mutation guard — check before any LLM call
+    import re
     lowered = query.lower()
     for verb in _MUTATION_VERBS:
-        # Match whole word to avoid false positives ("creation" != "create")
-        import re
+        # Match whole word to avoid false positives ("creation" != "create").
+        # "drop" is excluded when followed by in/of/by/off (metric-decrease idioms
+        # e.g. "fulfilment drop in EU-West" or "drop of 5%").
+        if verb == "drop" and re.search(r"\bdrop\s+(in|of|by|off)\b", lowered):
+            continue
         if re.search(rf"\b{verb}\b", lowered):
             refusal = (
                 f"This system is read-only. I cannot {verb} data. "

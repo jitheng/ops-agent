@@ -129,7 +129,7 @@ def write_audit(
     conn.execute(
         sa_text(
             "INSERT INTO audit_log (user_id_hash, trace_id, action, resource, details, ts) "
-            "VALUES (:user_id_hash, :trace_id, :action, :resource, :details::jsonb, NOW())"
+            "VALUES (:user_id_hash, :trace_id, :action, :resource, CAST(:details AS jsonb), NOW())"
         ),
         {
             "user_id_hash": user_id_hash,

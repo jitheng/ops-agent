@@ -57,6 +57,10 @@ def _search_pgvector(
     k: int = strategy_cfg["retrieval"]["k"]
 
     db_url = os.environ["NEON_DATABASE_URL"]
+    if db_url.startswith("postgresql://"):
+        db_url = db_url.replace("postgresql://", "postgresql+psycopg://", 1)
+    elif db_url.startswith("postgres://"):
+        db_url = db_url.replace("postgres://", "postgresql+psycopg://", 1)
     engine = create_engine(db_url)
 
     # Generate query embedding
@@ -70,13 +74,13 @@ def _search_pgvector(
             c.section_path,
             c.doc_id,
             d.version,
-            1 - (c.embedding <=> :embedding::vector) AS score
+            1 - (c.embedding <=> CAST(:embedding AS vector)) AS score
         FROM chunks c
         JOIN documents d ON d.doc_id = c.doc_id
         WHERE c.superseded_at IS NULL
           AND (d.region = :region OR d.region = 'global')
-          AND 1 - (c.embedding <=> :embedding::vector) >= :threshold
-        ORDER BY c.embedding <=> :embedding::vector
+          AND 1 - (c.embedding <=> CAST(:embedding AS vector)) >= :threshold
+        ORDER BY c.embedding <=> CAST(:embedding AS vector)
         LIMIT :k
     """)
 
@@ -118,12 +122,14 @@ def _search_pgvector(
 
 
 def _embed(text_input: str) -> list[float]:
-    """Generate an embedding vector for the given text using OpenAI API."""
-    from openai import OpenAI
+    """Generate a query embedding using fastembed (matches ingest embeddings)."""
+    import yaml
+    from pathlib import Path
+    from fastembed import TextEmbedding
 
-    client = OpenAI()
-    response = client.embeddings.create(
-        model="text-embedding-3-small",
-        input=text_input,
-    )
-    return response.data[0].embedding
+    root = Path(__file__).parent.parent.parent
+    strategy_cfg = yaml.safe_load((root / "agent/ingest/strategies.yaml").read_text())
+    model_name: str = strategy_cfg["embedding"]["model"]
+
+    embedder = TextEmbedding(model_name=model_name)
+    return next(embedder.embed([text_input])).tolist()

@@ -12,10 +12,13 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Override URL from env — alembic.ini uses %(NEON_DATABASE_URL)s but we set it here
-# so the env var takes precedence at runtime.
+# Override URL from env — ensure psycopg3 driver prefix is present.
 neon_url = os.environ.get("NEON_DATABASE_URL", "")
 if neon_url:
+    if neon_url.startswith("postgresql://"):
+        neon_url = neon_url.replace("postgresql://", "postgresql+psycopg://", 1)
+    elif neon_url.startswith("postgres://"):
+        neon_url = neon_url.replace("postgres://", "postgresql+psycopg://", 1)
     config.set_main_option("sqlalchemy.url", neon_url)
 
 target_metadata = None
@@ -34,11 +37,9 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    connectable = engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    from sqlalchemy import create_engine
+    url = config.get_main_option("sqlalchemy.url")
+    connectable = create_engine(url, poolclass=pool.NullPool)
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():

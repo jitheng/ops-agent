@@ -143,8 +143,8 @@ class TestDataAnalystToolScoping:
                 "history": [],
             }
 
-            with patch("agent.nodes.data_analyst.query_orders") as mock_qo:
-                mock_qo.invoke.return_value = {"rows": [], "summary": "No data", "filter_applied": {}, "row_count": 0}
+            with patch("agent.tools.query_orders._run_query", return_value={"rows": [], "summary": "No data", "filter_applied": {}, "row_count": 0}), \
+                 patch.dict("os.environ", {"NEON_DATABASE_URL": "postgresql+psycopg://u:p@host/db"}):
                 data_analyst_node(state)
 
             call_args = mock_llm.bind_tools.call_args[0][0]

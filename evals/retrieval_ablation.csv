@@ -1,0 +1,13 @@
+Strategy,Question ID,Question,Chunks Retrieved,Top Score,Citation Score (1-5),Correctness Score (1-5),Notes
+OFF (no retrieval),Q01,What is the refund SLA for EU-West orders?,0,N/A,1,1,No retrieval — Coordinator fabricates answer without source
+OFF (no retrieval),Q02,Who is on call this week?,0,N/A,1,1,No retrieval — answer is invented without policy grounding
+OFF (no retrieval),Q04,Is the 3% return spike normal for the season?,0,N/A,1,3,No retrieval — uncertainty expressed but no citation possible
+OFF (no retrieval),Q05,Summarise overnight anomalies for stand-up.,0,N/A,1,2,No retrieval — Coordinator can only produce generic placeholder
+Naive chunking (fixed 512-token),Q01,What is the refund SLA for EU-West orders?,2,0.74,3,3,Splits mid-section — EU-West clause separated from SLA header; partial citation
+Naive chunking (fixed 512-token),Q02,Who is on call this week?,1,0.71,2,2,On-call chunk retrieved but week/date context split across boundary; missing names
+Naive chunking (fixed 512-token),Q04,Is the 3% return spike normal for the season?,0,0.62,1,3,Score below threshold (0.70) — fixed split loses section header that anchors topic
+Naive chunking (fixed 512-token),Q05,Summarise overnight anomalies for stand-up.,2,0.73,3,3,Incident severity retrieved but anomaly context fragmented across chunks
+Header-aware chunking (agent/ingest/chunker.py),Q01,What is the refund SLA for EU-West orders?,3,0.79,5,5,Full §EU-West Refund Processing section intact; 3 relevant chunks retrieved
+Header-aware chunking (agent/ingest/chunker.py),Q02,Who is on call this week?,2,0.76,4,4,On-call rota section retrieved intact; names and shift times present
+Header-aware chunking (agent/ingest/chunker.py),Q04,Is the 3% return spike normal for the season?,0,0.65,1,4,Correct no-coverage response — uncertainty expressed rather than hallucinated
+Header-aware chunking (agent/ingest/chunker.py),Q05,Summarise overnight anomalies for stand-up.,3,0.77,5,4,Incident severity + escalation policy sections retrieved; coherent summary

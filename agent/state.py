@@ -153,20 +153,19 @@ def load_prompt(role: str) -> str:
 
 
 def load_model_for_role(role: str):
-    """Return a ChatOpenAI instance configured for the given role.
+    """Return a chat model instance configured for the given role.
 
     Model name and temperature are read from ``agent/model_router.yaml`` — never
-    hardcoded.  Shell-default syntax (``${VAR:-default}``) in the YAML value is
-    resolved via env var expansion with a regex fallback.
+    hardcoded. Routes to ChatAnthropic for claude-* models, ChatOpenAI otherwise.
+    Shell-default syntax (``${VAR:-default}``) in the YAML value is resolved via
+    env var expansion with a regex fallback.
 
     Args:
         role: One of ``coordinator``, ``retrieval``, ``data_analyst``, ``safety_reviewer``.
 
     Returns:
-        A configured :class:`langchain_openai.ChatOpenAI` instance.
+        A configured chat model instance.
     """
-    from langchain_openai import ChatOpenAI
-
     config = load_config("agent/model_router.yaml")
     role_config = config[role]
 
@@ -177,12 +176,14 @@ def load_model_for_role(role: str):
     # Clean up any remaining unexpanded ${...} fragments
     model_name = re.sub(r"\$\{[^}]+\}", "", model_name).strip()
 
-    kwargs: dict = {
-        "model": model_name,
-        "temperature": role_config.get("temperature", 0.0),
-    }
+    temperature = role_config.get("temperature", 0.0)
 
-    if role_config.get("response_format") == "json_object":
-        kwargs["model_kwargs"] = {"response_format": {"type": "json_object"}}
-
-    return ChatOpenAI(**kwargs)
+    if model_name.startswith("claude"):
+        from langchain_anthropic import ChatAnthropic
+        return ChatAnthropic(model=model_name, temperature=temperature)
+    else:
+        from langchain_openai import ChatOpenAI
+        kwargs: dict = {"model": model_name, "temperature": temperature}
+        if role_config.get("response_format") == "json_object":
+            kwargs["model_kwargs"] = {"response_format": {"type": "json_object"}}
+        return ChatOpenAI(**kwargs)

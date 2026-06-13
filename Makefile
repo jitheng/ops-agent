@@ -65,7 +65,7 @@ format:
 
 # Run Alembic migrations against Neon (requires NEON_DATABASE_URL in .env)
 migrate:
-	alembic upgrade head
+	alembic -c migrations/alembic.ini upgrade head
 
 # Run the 5-interaction demo script and save output to logs/
 demo:

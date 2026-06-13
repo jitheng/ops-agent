@@ -1,0 +1,38 @@
+{
+  "answer": "```json\n{\n  \"$schema\": \"synthesis\",\n  \"answer\": \"The P0 response SLA is immediate — first response within 15 minutes of detection. P0 is defined as a critical severity level triggered by complete customer-facing outages or confirmed data breaches (e.g., zero orders being processed). Upon P0 declaration, an incident commander is assigned, a war room is opened, and the status page must be updated within 20 minutes. Notifications are escalated immediately to the on-call engineer, Engineering Manager (within 15 minutes), VP Engineering (within 30 minutes), and Customer Success Lead if customer-visible (within 30 minutes).\",\n  \"citations\": [\n    {\n      \"doc_id\": \"escalation_policy\",\n      \"section_path\": \"Escalation Policy > Severity Tiers > P0 — Critical\",\n      \"version\": \"v2.1\"\n    }\n  ],\n  \"confidence\": \"high\",\n  \"uncertainty_note\": null\n}\n```",
+  "trace_id": "run-4853af26cb98",
+  "approved": true,
+  "citations": [
+    {
+      "doc_id": "escalation_policy",
+      "section_path": "Escalation Policy > Severity Tiers > P2 — Medium",
+      "version": "2.1"
+    },
+    {
+      "doc_id": "escalation_policy",
+      "section_path": "Escalation Policy > Severity Tiers > P1 — High",
+      "version": "2.1"
+    },
+    {
+      "doc_id": "escalation_policy",
+      "section_path": "Escalation Policy > Severity Tiers > P0 — Critical",
+      "version": "2.1"
+    },
+    {
+      "doc_id": "escalation_policy",
+      "section_path": "Escalation Policy > Severity Tiers > P3 — Low",
+      "version": "2.1"
+    },
+    {
+      "doc_id": "incident_severity",
+      "section_path": "Incident Severity Definitions > Severity Levels > P1 — High",
+      "version": "1.4"
+    },
+    {
+      "doc_id": "incident_severity",
+      "section_path": "Incident Severity Definitions > Severity Levels > P2 — Medium",
+      "version": "1.4"
+    }
+  ],
+  "latency_ms": 18376
+}

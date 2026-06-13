@@ -1,0 +1,38 @@
+{
+  "answer": "```json\n{\n  \"$schema\": \"synthesis\",\n  \"answer\": \"Order records (transactional) are retained for 7 years according to the Data Retention Policy v4.2. At expiry, personally identifiable information (PII) fields are anonymised while aggregated metrics are retained indefinitely for business intelligence purposes.\\n\\nKey retention details:\\n- **Retention Period:** 7 years from creation\\n- **Action at Expiry:** Anonymise PII fields; retain aggregated metrics\\n- **Deletion Process:** An automated nightly job identifies expired records and replaces PII with [REDACTED] or pseudonymous tokens while preserving transactional structure. All deletion events are logged to the immutable audit_log table with user_id_hash, action type, resource details, policy version, and timestamp.\\n- **Audit Trail:** Deletion and anonymisation events must be logged and audit logs themselves are retained for 3 years.\\n- **Regional Compliance:** For EU-West (GDPR), personal data retention must not exceed what is necessary for the original purpose; the 2-year inactivity rule applies to customer PII unless longer retention is legally required (as with the 7-year financial/order record requirement).\\n- **Erasure Requests:** Upon verified right-to-erasure requests, non-legally-required data must be deleted or anonymised within 30 calendar days, with exceptions for data subject to legal holds, tax obligations, or fraud investigations.\",\n  \"citations\": [\n    {\n      \"doc_id\": \"data_retention\",\n      \"section_path\": \"Data Retention Policy > Retention Schedules by Data Type\",\n      \"version\": \"4.2\"\n    },\n    {\n      \"doc_id\": \"data_retention\",\n      \"section_path\": \"Data Retention Policy > Audit Requirements\",\n      \"version\": \"4.2\"\n    },\n    {\n      \"doc_id\": \"data_retention\",\n      \"section_path\": \"Data Retention Policy > Deletion Procedures > Automated Deletion\",\n      \"version\": \"4.2\"\n    },\n    {\n      \"doc_id\": \"data_retention\",\n      \"section_path\": \"Data Retention Policy > Deletion Procedures > Manual Erasure Requests\",\n      \"version\": \"4.2\"\n    },\n    {\n      \"doc_id\": \"data_retention\",\n      \"section_path\": \"Data Retention Policy > Regional Compliance > GDPR (EU-West)\",\n      \"version\": \"4.2\"\n    }\n  ],\n  \"confidence\": \"high\",\n  \"uncertainty_note\": null\n}\n```",
+  "trace_id": "run-4fe3a5f058bc",
+  "approved": true,
+  "citations": [
+    {
+      "doc_id": "data_retention",
+      "section_path": "Data Retention Policy > Retention Schedules by Data Type",
+      "version": "4.2"
+    },
+    {
+      "doc_id": "data_retention",
+      "section_path": "Data Retention Policy > Overview",
+      "version": "4.2"
+    },
+    {
+      "doc_id": "data_retention",
+      "section_path": "Data Retention Policy > Audit Requirements",
+      "version": "4.2"
+    },
+    {
+      "doc_id": "data_retention",
+      "section_path": "Data Retention Policy > Deletion Procedures > Manual Erasure Requests (Right to Erasure / Right to be Forgotten)",
+      "version": "4.2"
+    },
+    {
+      "doc_id": "data_retention",
+      "section_path": "Data Retention Policy > Deletion Procedures > Automated Deletion",
+      "version": "4.2"
+    },
+    {
+      "doc_id": "data_retention",
+      "section_path": "Data Retention Policy > Regional Compliance > GDPR (EU-West)",
+      "version": "4.2"
+    }
+  ],
+  "latency_ms": 22184
+}

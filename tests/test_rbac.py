@@ -69,7 +69,8 @@ class TestRBACRegionEnforcement:
             end_date=date(2025, 5, 28),
         )
 
-        with patch("agent.tools.query_orders.create_engine") as mock_engine:
+        with patch.dict("os.environ", {"NEON_DATABASE_URL": "postgresql+psycopg://u:p@host/db"}), \
+             patch("agent.tools.query_orders.create_engine") as mock_engine:
             mock_conn = MagicMock()
             mock_engine.return_value.connect.return_value.__enter__.return_value = mock_conn
             mock_conn.execute.return_value.fetchall.return_value = []

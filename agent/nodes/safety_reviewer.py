@@ -81,8 +81,14 @@ def _load_rubric() -> str:
         return ""
 
 
-def _parse_verdict(content: str, draft: str) -> SafetyVerdict:
+def _parse_verdict(content, draft: str) -> SafetyVerdict:
     """Parse JSON verdict from LLM response."""
+    # LangChain may return a list of content blocks; flatten to text first.
+    if isinstance(content, list):
+        content = " ".join(
+            c.get("text", "") if isinstance(c, dict) else str(c)
+            for c in content
+        )
     text = content.strip()
 
     # Strip markdown fences
